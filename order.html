@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>订单确认</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+    body{display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;background:#111;color:#fff}
+    #orderBox{background:#1e1e1e;padding:40px;border-radius:12px;max-width:420px;width:90%}
+    h2{color:#ffaa00;margin-bottom:20px;text-align:center}
+    ul{list-style:none;margin-bottom:15px}
+    li{display:flex;justify-content:space-between;padding:6px 0}
+    .total{font-size:1.3em;font-weight:bold;margin:10px 0}
+    .time{font-size:.9em;color:#aaa;margin-bottom:20px;text-align:center}
+    .back-btn{background:#ffaa00;border:none;padding:10px 20px;border-radius:6px;color:#000;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div id="orderBox">
+    <h2>订单详情</h2>
+    <ul id="orderList"></ul>
+    <p class="total">总计：<span id="orderTotal"></span></p>
+    <p class="time" id="orderTime"></p>
+    <button class="back-btn" onclick="location.href='index.html'">返回菜单</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const cart   = JSON.parse(params.get('order'));
+    const total  = params.get('total');
+    const time   = decodeURIComponent(params.get('time'));
+
+    document.getElementById('orderTotal').textContent = `¥${total}`;
+    document.getElementById('orderTime').textContent  = `下单时间：${time}`;
+
+    const list = document.getElementById('orderList');
+    cart.forEach(i=>{
+      const li = document.createElement('li');
+      li.innerHTML = `${i.name} × ${i.qty} <span>¥${i.price * i.qty}</span>`;
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

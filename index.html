@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>电子菜单</title>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+<header>
+  <h1 class="title-center">李小厨的爱心菜单</h1>
+  <button id="cartBtn" class="cart-btn">
+    购物车 <span id="cartCount">0</span>
+  </button>
+</header>
+  <!-- 分类按钮 -->
+  <nav id="categoryNav"></nav>
+
+  <!-- 菜品列表 -->
+  <main id="menuGrid"></main>
+
+  <!-- 购物车侧边栏 -->
+  <aside id="cartSidebar" class="cart-sidebar">
+    <h2>已选菜品</h2>
+    <ul id="cartList"></ul>
+    <p>总计：<strong id="cartTotal">¥0</strong></p>
+    <button id="checkoutBtn">结算</button>
+    <button id="closeCartBtn">关闭</button>
+  </aside>
+
+  <!-- 详情弹窗 -->
+  <div id="dishModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="" />
+      <h3 id="modalName"></h3>
+      <p id="modalDesc"></p>
+      <p id="modalPrice"></p>
+      <button class="add-to-cart-btn">加入购物车</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
